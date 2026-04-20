@@ -87,7 +87,7 @@ final class WebClient implements WebClientInterface
                 'description' => substr($orderItem->getProduct()->getName(), 0, 64),
                 'quantity' => $orderItem->getQuantity(),
                 'weight' => $orderItem->getVariant()->getWeight() ?? 1,
-                'value' => round($orderItem->getTotal() / 100, 2),
+                'value' => round($orderItem->getUnitPrice() / 100, 2),
                 'hsCode' => $this->shippingGateway->getConfigValue('default_hs_code'),
                 'originCountry' => $this->shippingGateway->getConfigValue('expeditor_country')
             ];
