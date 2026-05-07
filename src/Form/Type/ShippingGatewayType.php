@@ -37,7 +37,7 @@ final class ShippingGatewayType extends AbstractType
         'cmt_inter',
         'pcs_inter',
         'bdp_inter',
-        'coli_inter'
+        'col_inter'
     ];
 
     public function __construct(private EntityManagerInterface $em)
