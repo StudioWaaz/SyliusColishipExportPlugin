@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\Form\Type;
+namespace Waaz\SyliusColishipPlugin\Form\Type;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;

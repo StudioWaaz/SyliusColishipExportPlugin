@@ -1,20 +1,20 @@
 services:
     ikuzo.coliship_plugin.form.type.coliship_shipping_gateway:
-        class: Ikuzo\SyliusColishipPlugin\Form\Type\ShippingGatewayType
+        class: Waaz\SyliusColishipPlugin\Form\Type\ShippingGatewayType
         tags:
             - { name: bitbag.shipping_gateway_configuration_type, type: 'coliship', label: "Coliship" }
             - { name: form.type }
         autowire: true
 
     ikuzo.coliship_plugin.api.shipping_label_fetcher:
-        class: Ikuzo\SyliusColishipPlugin\Api\ShippingLabelFetcher
+        class: Waaz\SyliusColishipPlugin\Api\ShippingLabelFetcher
         arguments:
             - '@request_stack'
             - '@ikuzo.coliship_plugin.api.web_client'
             - '@ikuzo.coliship_plugin.api.soap_client'
 
     ikuzo.coliship_plugin.event_listener.coliship_shipping_export:
-        class: Ikuzo\SyliusColishipPlugin\EventListener\ShippingExportEventListener
+        class: Waaz\SyliusColishipPlugin\EventListener\ShippingExportEventListener
         arguments:
             - '@filesystem'
             - '@bitbag.repository.shipping_export'
@@ -24,21 +24,21 @@ services:
             - { name: kernel.event_listener, event: 'bitbag.shipping_export.export_shipment', method: exportShipment }
 
     ikuzo.coliship_plugin.api.web_client:
-        class: Ikuzo\SyliusColishipPlugin\Api\WebClient
+        class: Waaz\SyliusColishipPlugin\Api\WebClient
 
     ikuzo.coliship_plugin.api.soap_client:
-        class: Ikuzo\SyliusColishipPlugin\Api\SoapClient
+        class: Waaz\SyliusColishipPlugin\Api\SoapClient
 
     ikuzo.coliship_plugin.controller.shipping_export:
-        class: Ikuzo\SyliusColishipPlugin\Controller\ShippingExportController
+        class: Waaz\SyliusColishipPlugin\Controller\ShippingExportController
 
-    Ikuzo\SyliusColishipPlugin\Controller\ShippingExportWeightController:
+    Waaz\SyliusColishipPlugin\Controller\ShippingExportWeightController:
         public: false
         autoconfigure: true
         autowire: true
         tags: ['controller.service_arguments']
 
-    Ikuzo\SyliusColishipPlugin\Controller\ShippingExportCn23Controller:
+    Waaz\SyliusColishipPlugin\Controller\ShippingExportCn23Controller:
         public: false
         autoconfigure: true
         autowire: true

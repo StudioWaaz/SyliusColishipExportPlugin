@@ -58,7 +58,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Ikuzo\\SyliusColishipPlugin\\": "src/",
+            "Waaz\\SyliusColishipPlugin\\": "src/",
             "Tests\\Ikuzo\\SyliusColishipPlugin\\": "tests/"
         }
     },

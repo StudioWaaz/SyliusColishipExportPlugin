@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\Controller;
+namespace Waaz\SyliusColishipPlugin\Controller;
 
 use BitBag\SyliusShippingExportPlugin\Entity\ShippingExport;
 use BitBag\SyliusShippingExportPlugin\Entity\ShippingGateway;

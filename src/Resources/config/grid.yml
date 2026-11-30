@@ -7,10 +7,10 @@ sylius_grid:
           label: ikuzo.ui.cn23
           path: .
           options:
-            template: "@IkuzoSyliusColishipPlugin/ShippingExport/Grid/Field/cn23.html.twig"
+            template: "@WaazSyliusColishipPlugin/ShippingExport/Grid/Field/cn23.html.twig"
 
 sylius_resource:
   resources:
     bitbag.shipping_export:
       classes:
-        controller: Ikuzo\SyliusColishipPlugin\Controller\ShippingExportController
+        controller: Waaz\SyliusColishipPlugin\Controller\ShippingExportController

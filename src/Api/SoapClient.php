@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\Api;
+namespace Waaz\SyliusColishipPlugin\Api;
 
 use KeepItSimple\Http\Soap\MTOMSoapClient;
 

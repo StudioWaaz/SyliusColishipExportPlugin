@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\Controller;
+namespace Waaz\SyliusColishipPlugin\Controller;
 
 use BitBag\SyliusShippingExportPlugin\Entity\ShippingExport;
 use Doctrine\ORM\EntityManagerInterface;
@@ -48,7 +48,7 @@ final class ShippingExportWeightController extends AbstractController
             return new RedirectResponse($referer);
         }
 
-        return $this->renderForm('@IkuzoSyliusColishipPlugin/ShippingExport/Grid/Field/setWeightForm.html.twig', [
+        return $this->renderForm('@WaazSyliusColishipPlugin/ShippingExport/Grid/Field/setWeightForm.html.twig', [
             'form' => $form,
         ]);
     }
