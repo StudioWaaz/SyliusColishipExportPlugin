@@ -16,7 +16,7 @@ Install & configure [BitBagCommerce / SyliusShippingExportPlugin](https://github
 
 
 ```
-$ composer require ikuzostudio/coliship-plugin
+$ composer require waaz/coliship-plugin
 ```
 
 Add plugin dependencies to your `config/bundles.php` file:
@@ -24,7 +24,7 @@ Add plugin dependencies to your `config/bundles.php` file:
 ```php
 return [
   // ...
-  Ikuzo\SyliusColishipPlugin\IkuzoSyliusColishipPlugin::class => ['all' => true],
+  Waaz\SyliusColishipPlugin\WaazSyliusColishipPlugin::class => ['all' => true],
 ];
 ```
 
@@ -37,14 +37,14 @@ Import required config in your `config/packages/_sylius.yaml` file :
 
 imports:
   ...
-  - { resource: "@IkuzoSyliusColishipPlugin/Resources/config/grid.yml"}
+  - { resource: "@WaazSyliusColishipPlugin/Resources/config/grid.yml"}
 ```
 
 Import routing in your `config/routes.yaml` file:
 
 ```yaml
-ikuzo_coliship_export_plugin:
-  resource: "@IkuzoSyliusColishipPlugin/Resources/config/routing.yml"
+waaz_coliship_export_plugin:
+  resource: "@WaazSyliusColishipPlugin/Resources/config/routing.yml"
   prefix: /admin
 ```
 
@@ -58,7 +58,7 @@ namespace App\Entity\Shipping;
 
 // [...]
 use Sylius\Component\Core\Model\Shipment as BaseShipment;
-use Ikuzo\SyliusColishipPlugin\Model\ShippingExportTrait;
+use Waaz\SyliusColishipPlugin\Model\ShippingExportTrait;
 
 /**
  * @ORM\Entity
@@ -79,8 +79,8 @@ $ bin/console doctrine:schema:update --force
 If you want API Endpoint to generate labels, add this to your route.yml
 
 ```yaml
-ikuzo_api_coliship_export:
-    resource: "@IkuzoSyliusColishipPlugin/Resources/config/routing_api.yml"
+waaz_api_coliship_export:
+    resource: "@WaazSyliusColishipPlugin/Resources/config/routing_api.yml"
 ```
 
 Then configure your new Coliship gateway 

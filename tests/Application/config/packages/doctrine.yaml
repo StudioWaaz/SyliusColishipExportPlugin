@@ -18,5 +18,5 @@ doctrine:
                 is_bundle: false
                 type: annotation
                 dir: '%kernel.project_dir%/Entity'
-                prefix: 'Tests\Ikuzo\SyliusColishipPlugin\Application\Entity'
+                prefix: 'Tests\Waaz\SyliusColishipPlugin\Application\Entity'
 

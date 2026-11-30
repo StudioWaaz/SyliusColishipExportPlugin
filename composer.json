@@ -1,5 +1,5 @@
 {
-    "name": "ikuzostudio/coliship-plugin",
+    "name": "waaz/coliship-plugin",
     "type": "sylius-plugin",
     "description": "A plugin to add Coliship/Colissimo into BitBag SyliusShippingExportPlugin.",
     "keywords": [
@@ -59,7 +59,7 @@
     "autoload": {
         "psr-4": {
             "Waaz\\SyliusColishipPlugin\\": "src/",
-            "Tests\\Ikuzo\\SyliusColishipPlugin\\": "tests/"
+            "Tests\\Waaz\\SyliusColishipPlugin\\": "tests/"
         }
     },
     "autoload-dev": {

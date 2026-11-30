@@ -4,7 +4,7 @@ sylius_grid:
       fields:
         cn23:
           type: twig
-          label: ikuzo.ui.cn23
+          label: waaz.ui.cn23
           path: .
           options:
             template: "@WaazSyliusColishipPlugin/ShippingExport/Grid/Field/cn23.html.twig"

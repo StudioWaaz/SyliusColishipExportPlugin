@@ -21,7 +21,7 @@ final class ShippingExportWeightType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('weight', NumberType::class, [
-            'label' => 'ikuzo.ui.shippingWeight',
+            'label' => 'waaz.ui.shippingWeight',
             'required' => true
         ]);
     }
