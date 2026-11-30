@@ -8,7 +8,7 @@ namespace Ikuzo\SyliusColishipPlugin\Controller;
 use BitBag\SyliusShippingExportPlugin\Entity\ShippingExport;
 use BitBag\SyliusShippingExportPlugin\Entity\ShippingGateway;
 use BitBag\SyliusShippingExportPlugin\Event\ExportShipmentEvent;
-use Doctrine\ORM\EntityManagerInterface;
+use BitBag\SyliusShippingExportPlugin\Repository\ShippingExportRepositoryInterface;
 use Sylius\Bundle\ResourceBundle\Controller\ResourceController;
 use Sylius\Component\Core\Model\Order;
 use Sylius\Component\Shipping\Model\Shipment;
@@ -74,29 +74,28 @@ final class ShippingExportController extends ResourceController
 
     public function apiExport(Request $request)
     {
-        $em = $this->getDoctrine();
         $ids = $request->get('ids');
         $return = [];
         
         if ($ids) {
             foreach ($ids as $key => $id) {
-                $order = $em->getRepository(Order::class)->find($id);
+                $order = $this->manager->getRepository(Order::class)->find($id);
                 foreach ($order->getShipments() as $shipment) {
                     if ($shipment) {
-                        $shippingExport = $em->getRepository(ShippingExport::class)->findOneBy([
+                        $shippingExport = $this->manager->getRepository(ShippingExport::class)->findOneBy([
                             'shipment' => $shipment
                         ]);
     
                         if (!$shippingExport instanceof ShippingExport) {
-                            $gateway = $em->getRepository(ShippingGateway::class)->findOneByShippingMethod($shipment->getMethod());
+                            $gateway = $this->manager->getRepository(ShippingGateway::class)->findOneByShippingMethod($shipment->getMethod());
     
                             if ($gateway) {
-                                $shippingExport = $this->get('bitbag.factory.shipping_export')->createNew();
+                                $shippingExport = $this->factory->createNew();
                                 $shippingExport->setShippingGateway($gateway);
                                 $shippingExport->setShipment($shipment);
 
-                                $em->getManager()->persist($shippingExport);
-                                $em->getManager()->flush();
+                                $this->manager->persist($shippingExport);
+                                $this->manager->flush();
                             }
                             
                         } else {
