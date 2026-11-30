@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\EventListener;
+namespace Waaz\SyliusColishipPlugin\EventListener;
 
-use Ikuzo\SyliusColishipPlugin\Api\ShippingLabelFetcherInterface;
+use Waaz\SyliusColishipPlugin\Api\ShippingLabelFetcherInterface;
 use BitBag\SyliusShippingExportPlugin\Entity\ShippingExportInterface;
 use BitBag\SyliusShippingExportPlugin\Repository\ShippingExportRepository;
 use Doctrine\Persistence\ObjectManager;

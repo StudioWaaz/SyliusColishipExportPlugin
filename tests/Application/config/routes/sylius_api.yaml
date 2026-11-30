@@ -3,6 +3,6 @@ sylius_api:
     prefix: "%sylius.security.new_api_route%"
 
 
-ikuzo_api_coliship_export:
+waaz_api_coliship_export:
     # prefix: "%sylius.security.new_api_route%"
-    resource: "@IkuzoSyliusColishipPlugin/Resources/config/routing_api.yml"
+    resource: "@WaazSyliusColishipPlugin/Resources/config/routing_api.yml"

@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\Api;
+namespace Waaz\SyliusColishipPlugin\Api;
 
 use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\Flash\FlashBagInterface;
 use Riverline\MultiPartParser\StreamedPart;
 
 class ShippingLabelFetcher implements ShippingLabelFetcherInterface

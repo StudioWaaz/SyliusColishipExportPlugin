@@ -9,7 +9,7 @@ imports:
 
     - { resource: "@BitBagSyliusShippingExportPlugin/Resources/config/config.yml" }
 
-    - { resource: "@IkuzoSyliusColishipPlugin/Resources/config/grid.yml"}
+    - { resource: "@WaazSyliusColishipPlugin/Resources/config/grid.yml"}
 
 parameters:
     sylius_core.public_dir: '%kernel.project_dir%/public'
@@ -22,4 +22,4 @@ sylius_shipping:
     resources:
         shipment:
             classes:
-                model: Tests\Ikuzo\SyliusColishipPlugin\Application\Entity\Shipment
+                model: Tests\Waaz\SyliusColishipPlugin\Application\Entity\Shipment

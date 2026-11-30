@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\Form\Type;
+namespace Waaz\SyliusColishipPlugin\Form\Type;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
@@ -21,7 +21,7 @@ final class ShippingExportWeightType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('weight', NumberType::class, [
-            'label' => 'ikuzo.ui.shippingWeight',
+            'label' => 'waaz.ui.shippingWeight',
             'required' => true
         ]);
     }

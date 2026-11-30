@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\Controller;
+namespace Waaz\SyliusColishipPlugin\Controller;
 
 use BitBag\SyliusShippingExportPlugin\Entity\ShippingExport;
 use Doctrine\ORM\EntityManagerInterface;
@@ -27,11 +27,11 @@ final class ShippingExportWeightController extends AbstractController
         }
 
         $form = $this->createFormBuilder($shipment)
-            ->setAction($this->generateUrl('ikuzo_admin_coliship_set_weight', ['id' => $id]))
+            ->setAction($this->generateUrl('waaz_admin_coliship_set_weight', ['id' => $id]))
             ->add('weight', NumberType::class, [
                 'label' => false,
                 'attr' => [
-                    'placeholder' => 'ikuzo.ui.shippingWeightUnit'
+                    'placeholder' => 'waaz.ui.shippingWeightUnit'
                 ]
             ])
             ->add('submit', SubmitType::class, ['label' => 'Enregistrer'])
@@ -43,12 +43,12 @@ final class ShippingExportWeightController extends AbstractController
             $export = $form->getData();
             $em->flush();
 
-            $this->addFlash('success', 'ikuzo.ui.coliship_export.weight_changed');
+            $this->addFlash('success', 'waaz.ui.coliship_export.weight_changed');
 
             return new RedirectResponse($referer);
         }
 
-        return $this->renderForm('@IkuzoSyliusColishipPlugin/ShippingExport/Grid/Field/setWeightForm.html.twig', [
+        return $this->renderForm('@WaazSyliusColishipPlugin/ShippingExport/Grid/Field/setWeightForm.html.twig', [
             'form' => $form,
         ]);
     }

@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\Form\Type;
+namespace Waaz\SyliusColishipPlugin\Form\Type;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Form\AbstractType;
@@ -48,46 +48,46 @@ final class ShippingGatewayType extends AbstractType
     {
         $builder
             ->add('username', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.username',
+                'label' => 'waaz.ui.coliship.username',
                 'required' => true
             ])
             ->add('password', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.password',
+                'label' => 'waaz.ui.coliship.password',
                 'required' => true,
             ])
             ->add('expeditor_company', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.company',
+                'label' => 'waaz.ui.coliship.expeditor.company',
                 'required' => true
             ])
             ->add('expeditor_firstname', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.firstname',
+                'label' => 'waaz.ui.coliship.expeditor.firstname',
             ])
             ->add('expeditor_lastname', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.lastname',
+                'label' => 'waaz.ui.coliship.expeditor.lastname',
             ])
             ->add('expeditor_address1', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.address1',
+                'label' => 'waaz.ui.coliship.expeditor.address1',
                 'required' => true
             ])
             ->add('expeditor_address2', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.address2',
+                'label' => 'waaz.ui.coliship.expeditor.address2',
             ])
             ->add('expeditor_address3', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.address3',
+                'label' => 'waaz.ui.coliship.expeditor.address3',
             ])
             ->add('expeditor_address4', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.address4',
+                'label' => 'waaz.ui.coliship.expeditor.address4',
             ])
             ->add('expeditor_city', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.city',
+                'label' => 'waaz.ui.coliship.expeditor.city',
                 'required' => true
             ])
             ->add('expeditor_zipcode', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.zipcode',
+                'label' => 'waaz.ui.coliship.expeditor.zipcode',
                 'required' => true
             ])
             ->add('expeditor_country', ChoiceType::class, [
-                'label' => 'ikuzo.ui.coliship.expeditor.country',
+                'label' => 'waaz.ui.coliship.expeditor.country',
                 'required' => true,
                 'choices' => [
                     'France' => 'FR',
@@ -103,7 +103,7 @@ final class ShippingGatewayType extends AbstractType
                 ]
             ])
             ->add('label_format', ChoiceType::class, [
-                'label' => 'ikuzo.ui.coliship.label_format',
+                'label' => 'waaz.ui.coliship.label_format',
                 'required' => true,
                 'choices' => [
                     'PDF A4 300dpi' => 'PDF_A4_300dpi',
@@ -115,15 +115,15 @@ final class ShippingGatewayType extends AbstractType
                 ]
             ])
             ->add('package_default_content', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.default_content',
+                'label' => 'waaz.ui.coliship.default_content',
             ])
             ->add('default_hs_code', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.default_hs_code',
-                'help' => 'ikuzo.ui.coliship.default_hs_code_help'
+                'label' => 'waaz.ui.coliship.default_hs_code',
+                'help' => 'waaz.ui.coliship.default_hs_code_help'
             ])
             ->add('eori_number', TextType::class, [
-                'label' => 'ikuzo.ui.coliship.eori_number',
-                'help' => 'ikuzo.ui.coliship.eori_number_help'
+                'label' => 'waaz.ui.coliship.eori_number',
+                'help' => 'waaz.ui.coliship.eori_number_help'
             ])
         ;
 
@@ -133,7 +133,7 @@ final class ShippingGatewayType extends AbstractType
             }
 
             $builder->add('product_'.$product, ChoiceType::class, [
-                'label' => 'ikuzo.ui.coliship.products.'.$product,
+                'label' => 'waaz.ui.coliship.products.'.$product,
                 'choices' => $choices,
                 'multiple' => true,
                 'required' => false,

@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-namespace Ikuzo\SyliusColishipPlugin\Controller;
+namespace Waaz\SyliusColishipPlugin\Controller;
 
 use BitBag\SyliusShippingExportPlugin\Entity\ShippingExport;
 use Doctrine\ORM\EntityManagerInterface;
@@ -35,9 +35,9 @@ final class ShippingExportCn23Controller extends AbstractController
         }
 
         $form = $this->createFormBuilder(null)
-            ->setAction($this->generateUrl('ikuzo_admin_coliship_export_cn23', ['id' => $id]))
+            ->setAction($this->generateUrl('waaz_admin_coliship_export_cn23', ['id' => $id]))
             ->add('weight', SubmitType::class, [
-                'label' => 'ikuzo.ui.download_cn23',
+                'label' => 'waaz.ui.download_cn23',
                 'attr' => [
                     'class' => 'ui labeled icon teal button mini'
                 ]
@@ -58,7 +58,7 @@ final class ShippingExportCn23Controller extends AbstractController
             );
         }
 
-        return $this->renderForm('@IkuzoSyliusColishipPlugin/ShippingExport/Grid/Field/downloadCn23Button.html.twig', [
+        return $this->renderForm('@WaazSyliusColishipPlugin/ShippingExport/Grid/Field/downloadCn23Button.html.twig', [
             'form' => $form,
             'cn23Path' => $cn23Path
         ]);
