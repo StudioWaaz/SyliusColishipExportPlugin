@@ -1,33 +1,20 @@
 services:
-    waaz.coliship_plugin.form.type.coliship_shipping_gateway:
-        class: Waaz\SyliusColishipPlugin\Form\Type\ShippingGatewayType
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    Waaz\SyliusColishipPlugin\Form\Type\ShippingGatewayType:
         tags:
             - { name: bitbag.shipping_gateway_configuration_type, type: 'coliship', label: "Coliship" }
             - { name: form.type }
-        autowire: true
 
-    waaz.coliship_plugin.api.shipping_label_fetcher:
-        class: Waaz\SyliusColishipPlugin\Api\ShippingLabelFetcher
-        arguments:
-            - '@request_stack'
-            - '@waaz.coliship_plugin.api.web_client'
-            - '@waaz.coliship_plugin.api.soap_client'
+    Waaz\SyliusColishipPlugin\Api\ShippingLabelFetcher: ~
 
-    waaz.coliship_plugin.event_listener.coliship_shipping_export:
-        class: Waaz\SyliusColishipPlugin\EventListener\ShippingExportEventListener
-        arguments:
-            - '@filesystem'
-            - '@bitbag.repository.shipping_export'
-            - '%bitbag.shipping_labels_path%'
-            - '@waaz.coliship_plugin.api.shipping_label_fetcher'
-        tags:
-            - { name: kernel.event_listener, event: 'bitbag.shipping_export.export_shipment', method: exportShipment }
+    Waaz\SyliusColishipPlugin\EventListener\ShippingExportEventListener: ~
 
-    waaz.coliship_plugin.api.web_client:
-        class: Waaz\SyliusColishipPlugin\Api\WebClient
+    Waaz\SyliusColishipPlugin\Api\WebClient: ~
 
-    waaz.coliship_plugin.api.soap_client:
-        class: Waaz\SyliusColishipPlugin\Api\SoapClient
+    Waaz\SyliusColishipPlugin\Api\SoapClient: ~
 
     waaz.coliship_plugin.controller.shipping_export:
         class: Waaz\SyliusColishipPlugin\Controller\ShippingExportController

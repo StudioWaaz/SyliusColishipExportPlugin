@@ -4,14 +4,21 @@ declare(strict_types=1);
 
 namespace Waaz\SyliusColishipPlugin\EventListener;
 
+use Waaz\SyliusColishipPlugin\Api\ShippingLabelFetcher;
 use Waaz\SyliusColishipPlugin\Api\ShippingLabelFetcherInterface;
 use BitBag\SyliusShippingExportPlugin\Entity\ShippingExportInterface;
 use BitBag\SyliusShippingExportPlugin\Repository\ShippingExportRepository;
 use Doctrine\Persistence\ObjectManager;
 use Sylius\Bundle\ResourceBundle\Event\ResourceControllerEvent;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Filesystem\Filesystem;
 use Webmozart\Assert\Assert;
 
+#[AsEventListener(
+    event: 'bitbag.shipping_export.export_shipment',
+    method: 'exportShipment',
+)]
 class ShippingExportEventListener
 {
     public const GATEWAY_CODE = 'coliship';
@@ -29,8 +36,11 @@ class ShippingExportEventListener
 
     public function __construct(
         Filesystem $filesystem,
+        #[Autowire(service: 'bitbag.repository.shipping_export')]
         ShippingExportRepository $shippingExportRepository,
+        #[Autowire('%bitbag.shipping_labels_path%')]
         string $shippingLabelsPath,
+        #[Autowire(service: ShippingLabelFetcher::class)]
         ShippingLabelFetcherInterface $shippingLabelFetcher
     ) {
         $this->filesystem = $filesystem;

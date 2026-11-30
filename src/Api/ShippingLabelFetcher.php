@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Waaz\SyliusColishipPlugin\Api;
 
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Riverline\MultiPartParser\StreamedPart;
 
@@ -15,7 +16,9 @@ class ShippingLabelFetcher implements ShippingLabelFetcherInterface
 
     public function __construct(
         RequestStack $requestStack,
+        #[Autowire(service: WebClient::class)]
         WebClientInterface $webClient,
+        #[Autowire(service: SoapClient::class)]
         SoapClientInterface $soapClient
     ) {
         $this->requestStack = $requestStack;
